@@ -13,12 +13,12 @@ El proyecto se desarrolla de forma incremental a lo largo del curso mediante ent
 ```
 .
 ├── docs/
-│   └── entregas/           # Documentación de cada entrega del TFM
+│   └── entregas/           
 │       └── 01_ideas_producto.md
-├── data/                   # Datos crudos y procesados (no versionados en su mayoría, ver data/README.md)
-├── notebooks/               # Notebooks de exploración y análisis
-├── src/                     # Código fuente del proyecto (procesado de datos, modelos, app)
-├── models/                   # Modelos entrenados / artefactos serializados
+├── data/                   
+├── notebooks/               
+├── src/                     
+├── models/                  
 ├── .gitignore
 └── README.md
 ```
@@ -34,6 +34,3 @@ El proyecto se desarrolla de forma incremental a lo largo del curso mediante ent
 
 Adrián Potenciano — Máster en Data Science & IA
 
-## Licencia
-
-Pendiente de definir.
