@@ -26,7 +26,6 @@ Directores deportivos y ojeadores (scouts) de clubes pequeños/medianos que no c
 - Mejora la toma de decisiones de fichaje con criterios objetivos y explicables.
 - Democratiza el acceso a herramientas de análisis avanzado para clubes sin grandes recursos.
 
-*(Nota: la arquitectura completa, el motor de IA Generativa y el desarrollo de la interfaz se detallarán en fases posteriores del proyecto; en esta entrega se plantea como idea inicial centrada en el problema y su valor.)*
 
 ---
 
