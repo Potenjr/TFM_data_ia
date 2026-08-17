@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos (ajustar según necesidad - los datasets suelen ser pesados para versionar)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+
+# Modelos entrenados (pesados, mejor versionar aparte o con Git LFS)
+models/*.pkl
+models/*.joblib
+models/*.h5
+
+# Variables de entorno / credenciales
+.env
+*.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
