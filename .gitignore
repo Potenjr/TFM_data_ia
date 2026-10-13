@@ -9,11 +9,9 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Datos (ajustar según necesidad - los datasets suelen ser pesados para versionar)
-data/raw/
-data/processed/
-*.csv
-*.parquet
+# Datos pesados: solo se excluye bronze (datos originales completos, sin procesar).
+# data/samples/ y data/gold/ SÍ se versionan (son pequeños y necesarios para la entrega).
+data/bronze/
 
 # Modelos entrenados (pesados, mejor versionar aparte o con Git LFS)
 models/*.pkl
