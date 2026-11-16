@@ -1,0 +1,83 @@
+{
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "positions_in_scope": [
+    "Attack",
+    "Midfield"
+  ],
+  "min_minutes": 450,
+  "max_valuation_age_days": 365,
+  "players_bronze": 50149,
+  "players_silver": 27749,
+  "domestic_league_codes": [
+    "A1",
+    "ARG1",
+    "AUS1",
+    "BE1",
+    "BRA1",
+    "C1",
+    "COL1",
+    "DK1",
+    "ES1",
+    "FR1",
+    "GB1",
+    "GR1",
+    "IT1",
+    "JAP1",
+    "KR1",
+    "L1",
+    "MEX1",
+    "MLS1",
+    "NL1",
+    "NO1",
+    "PL1",
+    "PO1",
+    "RO1",
+    "RSK1",
+    "RU1",
+    "SA1",
+    "SC1",
+    "SE1",
+    "SER1",
+    "TR1",
+    "TS1",
+    "UKR1"
+  ],
+  "player_seasons_silver": 37159,
+  "funnel_gold": {
+    "player_seasons_silver": 37159,
+    "en_alcance_posicion": 21611,
+    "con_liga_domestica": 20612,
+    "minutos>=450": 14126,
+    "con_valoracion_vigente": 13946,
+    "valor>0": 13946,
+    "edad_plausible": 13946
+  },
+  "quality_checks": {
+    "clave (player_id, season) única": true,
+    "sin nulos en campos obligatorios": true,
+    "valor de mercado > 0": true,
+    "edad plausible": true,
+    "minutos >= umbral": true,
+    "goles/asistencias >= 0": true,
+    "partidos > 0": true,
+    "posiciones dentro del alcance": true,
+    "temporadas válidas": true,
+    "valoración fechada <= fecha de referencia": true,
+    "fecha de referencia coherente con la temporada": true,
+    "ratios por 90 finitos": true
+  },
+  "gold_rows": 13946,
+  "gold_rows_by_season": {
+    "2021": 2595,
+    "2022": 2808,
+    "2023": 2832,
+    "2024": 2747,
+    "2025": 2964
+  }
+}

@@ -1,140 +1,127 @@
-# Entrega 2 - Datos y preparación
+# Entrega 2 - Datos y preparación (v2, revisada)
 
 ## Producto: Football Intelligence — motor de jugadores infravalorados
 
-Dado un presupuesto, una posición (y opcionalmente un club/competición), el sistema debe
-devolver un ranking de jugadores con mejor relación rendimiento/valor de mercado.
+Dada una posición y un presupuesto, el sistema debe devolver una lista corta de jugadores cuyo
+valor de mercado parece inferior al que corresponde a su rendimiento.
+
+### Cambios respecto a la primera versión (feedback recibido)
+
+| Observación | Corrección |
+|---|---|
+| La edad dependía del día de ejecución y la valoración no estaba fechada | Cada temporada tiene una **fecha de referencia fija (30 de junio de su año de cierre)**. Edad y valoración se calculan a esa fecha. La valoración se fecha en `valuation_date` (última valoración ≤ fecha de referencia, con antigüedad máxima de 365 días; mediana real: 26 días) |
+| El score penalizaba a los porteros y saturaba a partir de 2.500 minutos | Se **acota el alcance a Attack y Midfield**. Con goles/asistencias/tarjetas no hay información para valorar a porteros ni defensas. Se elimina el score manual: el rendimiento se resolverá con un modelo (entrega 3) |
+| Faltaban controles antes de guardar el Gold | El pipeline ejecuta **12 controles de calidad y aborta sin guardar** si alguno falla (claves, nulos, valores, fechas, rangos) |
+| *(Errata propia)* El documento anterior indicaba que los datos acababan en 2025 | Los datos llegan hasta **junio de 2026** (`appearances` hasta 2026-06-28, `player_valuations` hasta 2026-06-12). Esto permite usar 5 temporadas completas (2021/22–2025/26) |
 
 ---
 
 ## 1. Qué datos necesita el producto
 
-**Unidad de observación:** un jugador activo en la temporada más reciente, con su rendimiento
-agregado de esa temporada y su valor de mercado actual. Es decir, una fila = un jugador-temporada.
+**Observación:** un jugador en una temporada (clave `player_id` + `season`), con su rendimiento
+agregado y su valor de mercado a la fecha de referencia de esa temporada.
 
-**Imprescindibles:**
-- Identificación y perfil del jugador: nombre, posición, sub-posición, edad.
-- Club actual y competición en la que juega.
-- Rendimiento reciente: minutos jugados, partidos disputados, goles, asistencias.
-- Valor de mercado actual (en euros).
+**Imprescindibles:** posición y sub-posición, edad, liga doméstica, minutos/partidos/goles/asistencias/tarjetas,
+y valor de mercado fechado.
 
-**Deseables (no imprescindibles para esta entrega):**
-- Histórico de valor de mercado (evolución, no solo el valor actual).
-- Estadísticas más avanzadas de rendimiento (xG, duelos ganados, pases progresivos), que
-  requerirían fuentes de datos de eventos más detalladas (p. ej. StatsBomb o FBref) no
-  disponibles en el dataset elegido.
-- Información sobre lesiones o disponibilidad física.
+**Deseables (fuera de esta versión):** métricas de eventos (xG, duelos, pases progresivos),
+lesiones, contrato y potencial.
 
-**Granularidad e histórico:** rendimiento a nivel de partido, agregado por jugador a nivel de
-una temporada completa (la última disponible con datos cerrados). No se necesita un histórico
-de muchas temporadas para esta primera versión: basta con la temporada más reciente para
-estimar el rendimiento "actual" de cada jugador.
+**Granularidad e histórico:** rendimiento agregado por temporada (de partido a temporada) y 5
+temporadas de histórico. Se necesitan varias para validar con separación temporal en la entrega 3.
 
 ---
 
 ## 2. Fuentes reales y viabilidad
 
-**Fuente elegida:** dataset público *Transfermarkt* mantenido por David Cariboo
-(repositorio [`dcaribou/transfermarkt-datasets`](https://github.com/dcaribou/transfermarkt-datasets),
-también publicado en [Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores)).
-
-**Cómo se accede:** descarga directa de ficheros CSV (o de un único fichero DuckDB con las
-12 tablas) desde el repositorio de GitHub o desde Kaggle. No requiere API key ni autenticación.
-Para este proyecto se han descargado y utilizado 3 de las 12 tablas disponibles:
+**Fuente:** dataset público *Transfermarkt* de David Cariboo
+([GitHub](https://github.com/dcaribou/transfermarkt-datasets) ·
+[Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores)), descarga directa de CSV, sin
+API key. Se usan 3 de las 12 tablas:
 
 | Tabla | Filas | Uso |
 |---|---|---|
-| `players.csv` | ~50.000 | Perfil y valor de mercado de cada jugador |
-| `appearances.csv` | ~1.890.000 | Rendimiento por partido (se agrega por jugador/temporada) |
-| `player_valuations.csv` | ~656.000 | Histórico de valor de mercado (no usado en esta primera versión, se deja preparado para el futuro) |
+| `players.csv` | 50.149 | Perfil estático: nombre, posición, fecha de nacimiento |
+| `appearances.csv` | ~1.894.000 | Rendimiento por partido (se agrega por jugador-temporada) |
+| `player_valuations.csv` | ~656.000 | Histórico fechado de valor de mercado (valoración a la fecha de referencia) |
 
-**Cobertura:** cubre más de 50.000 jugadores y las principales competiciones europeas, además
-de confederaciones y selecciones nacionales.
-
-**Actualización y estabilidad:** el dataset se actualizaba semanalmente de forma automatizada,
-pero **la actualización está pausada desde mediados de julio de 2026** sin fecha prevista de
-reanudación. Los datos publicados hasta esa fecha (`appearances` hasta 2025-06-28, `player_valuations`
-hasta 2025-06-12) siguen disponibles y son los que se han usado en este proyecto. Para el alcance
-de este TFM esto no supone un problema, ya que no se requieren datos en tiempo real.
-
-**Alternativa si la fuente dejara de estar disponible:** el propio README del proyecto indica
-que todo lo publicado permanece accesible como snapshot descargable (fichero DuckDB o CSVs
-comprimidos en un bucket público), por lo que el riesgo de pérdida total de acceso es bajo.
-Como alternativa de fuente completamente distinta, podría recurrirse a **FBref** (estadísticas
-de rendimiento, vía scraping o datasets ya recopilados en Kaggle) para el rendimiento, aunque
-no incluye valor de mercado, que habría que seguir obteniendo de Transfermarkt.
+**Cobertura:** las principales ligas europeas de primera división y algunas de otros continentes;
+jugadores de 2012 a 2026. **Actualización:** la actualización automática está pausada desde
+mediados de julio de 2026 sin fecha de reanudación; lo publicado hasta entonces sigue disponible y
+cubre las 5 temporadas usadas. **Alternativa si la fuente desapareciera:** el dataset se publica
+como snapshot descargable; para rendimiento, FBref (scraping o datasets de Kaggle), aunque el valor
+de mercado habría que seguir obteniéndolo de Transfermarkt.
 
 ---
 
 ## 3. Uso, privacidad y datos personales
 
-**Licencia:** el dataset se publica bajo licencia **CC0-1.0** (dominio público), por lo que no
-existen restricciones de uso para un proyecto académico como este.
+**Licencia:** CC0-1.0 (dominio público), sin restricciones para un proyecto académico.
 
-**Datos personales:** las tres tablas utilizadas contienen únicamente información pública y
-profesional de futbolistas (nombre, nacionalidad, club, estadísticas de rendimiento, valor de
-mercado estimado por el mercado de fichajes). No se trata de datos personales sensibles, y toda
-la información es equivalente a la que cualquier medio deportivo publica abiertamente.
+**Datos personales:** únicamente información profesional y pública de futbolistas (nombre,
+posición, fecha de nacimiento, estadísticas y valor de mercado estimado).
 
-**Minimización aplicada:** de las 26 columnas originales de `players.csv` solo se han conservado
-las estrictamente necesarias para el caso de uso (posición, edad, club, valor de mercado), 
-descartando columnas como `agent_name`, `image_url`, `contract_expiration_date` o `url`, que no
-aportan valor al producto y no tiene sentido conservar.
+**Minimización:** del perfil de jugador solo se conservan 5 columnas (`player_id`, `name`,
+`position`, `sub_position`, `date_of_birth`). La fecha de nacimiento se usa únicamente para calcular la
+edad y **no pasa al Gold**. Se descartan agente, imagen, URL, contrato, nacionalidad, club actual y valor máximo histórico.
 
 ---
 
 ## 4. Del dato bruto al dato utilizable
 
-### Bronze / Raw
-Los tres ficheros CSV originales, descargados tal cual desde la fuente, sin ninguna modificación.
-Dado su tamaño (hasta 190 MB en el caso de `appearances.csv`), en el repositorio solo se incluye
-una muestra de 100 filas de cada uno en `data/samples/`, junto con la instrucción de descarga
-completa indicada en el apartado 2.
+Código: [`src/build_gold_dataset.py`](../../src/build_gold_dataset.py)
+(`python src/build_gold_dataset.py --bronze data/bronze`).
 
-### Silver
-Transformaciones aplicadas (ver `src/build_gold_dataset.py`):
+**Bronze / Raw:** los 3 CSV originales sin modificar en `data/bronze/` (no versionados por su tamaño,
+hasta 190 MB). En el repositorio se incluyen muestras de 100 filas en `data/samples/`.
 
-- **`players_silver`**: se filtran jugadores con `last_season >= 2024` (activos recientemente),
-  se descarta la categoría de posición inválida `'Missing'` y los jugadores sin valor de mercado
-  (no se puede calcular la métrica objetivo sin él). Se calcula la `age` a partir de la fecha de
-  nacimiento y se seleccionan solo las columnas relevantes para el producto.
-- **`appearances_silver`**: se filtran los partidos de la temporada 2024/2025 y se agregan por
-  jugador (suma de minutos, goles, asistencias, tarjetas, y número de partidos).
+**Silver:**
 
-### Gold
-**`gold_players.csv`** — una fila por jugador activo con datos suficientes de la última
-temporada. Columnas principales:
+- `players_silver.csv`: jugadores de Attack y Midfield con fecha de nacimiento (27.749 de 50.149).
+- `player_season_performance_silver.csv`: agregado por jugador-temporada (partidos, minutos,
+  goles, asistencias, tarjetas) y liga doméstica principal (la más frecuente entre sus partidos
+  de liga, distinguiéndola de copas y competiciones europeas).
+
+**Gold:** `data/gold/gold_player_seasons.csv` — **13.946 filas, una por jugador-temporada.**
+
+| Paso del pipeline | Filas |
+|---|---|
+| Jugador-temporadas en Silver | 37.159 |
+| En alcance de posición (Attack/Midfield) | 21.611 |
+| Con liga doméstica identificable | 20.612 |
+| Con ≥ 450 minutos (~5 partidos completos) | 14.126 |
+| Con valoración vigente (≤ 365 días antes de la fecha de referencia) | 13.946 |
+| Valor > 0 y edad plausible (15–45) | 13.946 |
+
+Filas por temporada: 2021/22 → 2.595 · 2022/23 → 2.808 · 2023/24 → 2.832 · 2024/25 → 2.747 · 2025/26 → 2.964.
 
 | Columna | Significado |
 |---|---|
-| `player_id`, `name`, `position`, `sub_position`, `age` | Identificación y perfil |
-| `current_club_name`, `competition_id` | Contexto del jugador |
-| `matches_played`, `minutes_played`, `goals`, `assists` | Rendimiento agregado de la temporada |
-| `goals_per_90`, `assists_per_90` | Rendimiento normalizado por tiempo jugado |
-| `market_value_in_eur` | Valor de mercado actual |
-| `performance_score` | Score de rendimiento ponderado según la posición |
-| `value_per_performance_m` | **Métrica clave del producto**: valor de mercado (en millones de €) por punto de rendimiento. Cuanto más bajo, mejor relación rendimiento/precio |
+| `player_id`, `name`, `season` | Identificación (`season` = año de inicio; 2025 = 2025/26) |
+| `reference_date` | 30 de junio del año de cierre de la temporada |
+| `position`, `sub_position`, `competition_id` | Perfil y liga doméstica |
+| `age` | Edad en años a `reference_date` |
+| `matches_played`, `minutes_played`, `goals`, `assists`, `yellow_cards`, `red_cards` | Rendimiento de la temporada |
+| `goals_per_90`, `assists_per_90`, `yellow_per_90` | Rendimiento normalizado por 90 minutos |
+| `valuation_date`, `market_value_in_eur` | Última valoración ≤ `reference_date` y su fecha |
+| `valuation_next_date`, `market_value_next_year_eur` | **Solo para backtesting** (valoración un año después). Nunca debe usarse como variable de entrada |
 
-Esta tabla (5.136 filas tras los filtros) es la que consumirá la siguiente fase (ranking /
-modelo de detección de infravalorados), ordenada ya de mejor a peor relación rendimiento/precio.
+**Controles de calidad (el Gold no se guarda si alguno falla):** clave única; sin nulos en campos
+obligatorios; valor de mercado > 0; edad plausible; minutos ≥ umbral; goles/asistencias ≥ 0;
+partidos > 0; posiciones dentro del alcance; temporadas válidas; valoración fechada ≤ fecha de
+referencia; fecha de referencia coherente con la temporada; ratios por 90 finitos. El informe de
+cada ejecución queda en `data/gold/gold_build_report.json`.
 
 ---
 
 ## 5. Riesgos y limitaciones
 
-- **Sesgo hacia ligas/jugadores de bajo valor:** el ratio `value_per_performance_m` tiende a
-  destacar jugadores con valores de mercado muy bajos (el mínimo registrado por Transfermarkt,
-  25.000€) de ligas secundarias, simplemente porque el denominador económico es pequeño. Esto
-  puede no reflejar una oportunidad de fichaje realista para un club con mayor presupuesto;
-  habrá que normalizar o segmentar por rango de presupuesto en la siguiente fase.
-- **Dato que falta:** no se dispone de ninguna métrica de rendimiento avanzada (xG, duelos,
-  progresión de balón) ni de datos físicos (lesiones, carga de minutos reciente), lo que limita
-  el `performance_score` a una aproximación basada solo en goles y asistencias.
-- **Actualización pausada de la fuente:** como se ha explicado, la fuente no se actualiza desde
-  julio de 2026; si el producto evolucionase a producción, habría que planificar una fuente de
-  datos activa o un proceso propio de scraping.
-- **Calidad desigual entre competiciones:** ligas con menos seguimiento mediático pueden tener
-  estadísticas de `appearances` menos fiables o completas que las grandes ligas europeas.
-- **Umbral de minutos arbitrario:** se ha fijado un mínimo de 450 minutos jugados para evitar
-  ratios `/90` poco fiables con muestras muy pequeñas; este umbral es una decisión de diseño
-  que convendrá revisar con más detalle en la fase de modelado.
+- **Valor de mercado ≠ precio de traspaso:** es una estimación colectiva de Transfermarkt, que
+  además puede lastrar la evaluación del modelo.
+- **Rendimiento pobre:** solo goles, asistencias y tarjetas. Por eso se excluyen porteros y defensas, y
+  los mediocentros defensivos quedarán mal medidos. Faltan métricas de eventos (xG, duelos).
+- **Valores mínimos:** muchos jugadores tienen el valor mínimo de Transfermarkt (25.000 €), lo que
+  distorsiona cualquier ratio rendimiento/valor; por eso en la entrega 3 se modela el valor en escala logarítmica.
+- **Cobertura desigual por liga:** las ligas con pocos datos se agrupan o se excluyen del producto.
+- **Fuente congelada:** la actualización está pausada desde julio de 2026. Para producción haría
+  falta una fuente activa o un proceso propio de actualización.

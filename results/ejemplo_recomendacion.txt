@@ -1,0 +1,6 @@
+           name   sub_position competition_id   age  minutes_played  goals  assists  market_value_in_eur  predicted_value_eur  undervaluation_score signal_strength
+ Júnior Brumado Centre-Forward            DK1 27.13            1992     16        2             800000.0            6105000.0                 2.032            alta
+     Joaquinete   Right Winger           UKR1 28.92            2416      8        7             500000.0            2468000.0                 1.597            alta
+Aurelio Oehlers   Right Winger            NL1 22.40            1874      6        2             500000.0            2444000.0                 1.587            alta
+    Makana Baku    Left Winger            GR1 28.23            2460      6        9             800000.0            3577000.0                 1.498            alta
+Antoine Bernier   Right Winger            BE1 28.80            2524      7        3            1500000.0            6491000.0                 1.465            alta

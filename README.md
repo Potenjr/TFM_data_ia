@@ -4,56 +4,62 @@ Trabajo de Fin de Máster — Máster en Data Science & IA
 
 ## Descripción
 
-Este repositorio recoge el desarrollo incremental del Trabajo de Fin de Máster: **Football
-Intelligence**, un motor de detección de jugadores de fútbol infravalorados. Dado un
-presupuesto y una posición, el sistema genera un ranking de jugadores según su relación
-rendimiento/valor de mercado, usando datos reales de estadísticas y mercado de fichajes.
+**Football Intelligence** es un motor de apoyo al scouting que detecta jugadores de fútbol
+potencialmente infravalorados. Un modelo de Machine Learning estima el valor de mercado que
+corresponde a un jugador según su rendimiento, edad, posición y liga; si supera su valor actual, es
+candidato a revisar. Dada una posición y un presupuesto, el sistema devuelve una lista corta.
 
-El alcance de esta primera fase se centra deliberadamente en ese único caso de uso (ranking de
-infravalorados), dejando como posibles ampliaciones futuras el resto de ideas exploradas en la
-Entrega 1 (scouting completo, recomendador por club/presupuesto, interfaz conversacional con IA
-Generativa).
-
-El proyecto se desarrolla de forma incremental a lo largo del curso mediante entregas sucesivas,
-documentadas en la carpeta [`docs/entregas/`](docs/entregas/).
+El alcance es deliberadamente acotado: delanteros y centrocampistas de 14 ligas, usado como
+herramienta de **cribado** (preselección), no como valoración ni recomendación de fichaje.
 
 ## Estructura del repositorio
 
 ```
 .
-├── docs/
-│   └── entregas/              # Documentación de cada entrega del TFM
-│       ├── 01_ideas_producto.md
-│       └── 02_datos_y_preparacion.md
+├── docs/entregas/
+│   ├── 01_ideas_producto.md          # Entrega 1: ideas de producto
+│   ├── 02_datos_y_preparacion.md     # Entrega 2: datos, Bronze -> Silver -> Gold
+│   └── 03_machine_learning.md        # Entrega 3: modelo, evaluación y uso en el producto
 ├── data/
-│   ├── bronze/                 # Datos originales completos (NO versionado, ver data/README.md)
-│   ├── samples/                 # Muestra pequeña de cada fuente original (sí versionado)
-│   ├── silver/                  # Datos limpios e intermedios
-│   └── gold/                    # Dataset final listo para modelado
-├── notebooks/                   # Notebooks de exploración y análisis
-├── src/                         # Código fuente del proyecto
-│   └── build_gold_dataset.py    # Pipeline Bronze → Silver → Gold
-├── models/                      # Modelos entrenados / artefactos serializados
+│   ├── bronze/                       # CSV originales completos (NO versionado, ver data/README.md)
+│   ├── samples/                      # Muestra de 100 filas de cada fuente original
+│   ├── silver/                       # Datos limpios e intermedios
+│   └── gold/                         # Dataset final (gold_player_seasons.csv) e informe de calidad
+├── src/
+│   ├── build_gold_dataset.py         # Pipeline Bronze -> Silver -> Gold (con controles de calidad)
+│   ├── train_models.py               # Experimentos de ML, evaluación y ranking del producto
+│   └── recommend.py                  # Filtros de consumo (posición, presupuesto, minutos, edad)
+├── results/                          # Métricas, errores, backtest, gráficos y ranking del producto
+├── notebooks/
+├── models/
 ├── .gitignore
 └── README.md
+```
+
+## Cómo reproducirlo
+
+```bash
+pip install pandas numpy scikit-learn scipy matplotlib
+
+# 1. Descargar los 3 CSV (ver data/README.md) y colocarlos en data/bronze/
+python src/build_gold_dataset.py --bronze data/bronze     # genera el Gold
+python src/train_models.py                                # entrena, evalúa y genera el ranking (~2 min)
+python src/recommend.py --position Attack --budget 3000000 --min-minutes 1500 --max-age 30 --top 5
 ```
 
 ## Fuente de datos
 
 Dataset público **Transfermarkt** (David Cariboo), licencia CC0-1.0:
-[github.com/dcaribou/transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets) ·
+[GitHub](https://github.com/dcaribou/transfermarkt-datasets) ·
 [Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores)
-
-Más detalle sobre fuentes, transformaciones y limitaciones en
-[`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md).
 
 ## Entregas
 
 | Entrega | Descripción | Estado |
 |---|---|---|
-| [Entrega 1](docs/entregas/01_ideas_producto.md) | Propuesta inicial de ideas de producto | ✅ Completada |
-| [Entrega 2](docs/entregas/02_datos_y_preparacion.md) | Datos y preparación (Bronze → Silver → Gold) | ✅ Completada |
-| Entrega 3 | Modelado y evaluación | ⏳ Pendiente |
+| [Entrega 1](docs/entregas/01_ideas_producto.md) | Propuesta inicial de ideas de producto | ✅ |
+| [Entrega 2](docs/entregas/02_datos_y_preparacion.md) | Datos y preparación (v2, revisada tras feedback) | ✅ |
+| [Entrega 3](docs/entregas/03_machine_learning.md) | Machine Learning: baseline, modelo, evaluación y backtest | ✅ |
 
 ## Autor
 

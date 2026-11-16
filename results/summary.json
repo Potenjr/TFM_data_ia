@@ -1,0 +1,37 @@
+{
+  "sklearn": "1.9.0",
+  "seed": 42,
+  "n_train": 8235,
+  "n_test": 2747,
+  "n_scoring": 2833,
+  "n_scoring_excluidos_otras_ligas": 131,
+  "ligas_soportadas": [
+    "BE1",
+    "DK1",
+    "ES1",
+    "FR1",
+    "GB1",
+    "GR1",
+    "IT1",
+    "L1",
+    "NL1",
+    "PO1",
+    "RU1",
+    "SC1",
+    "TR1",
+    "UKR1"
+  ],
+  "modelo_elegido": "HGB(leaves=16,iter=400)",
+  "best_ridge": "Ridge(alpha=1)",
+  "best_hgb": "HGB(leaves=16,iter=400)",
+  "rmse_log_test_modelo_elegido": 0.7589292281537677,
+  "valor_mediano_poblacion_eur": 3000000.0,
+  "valor_mediano_top100_eur": 400000.0,
+  "top100_por_posicion": {
+    "Attack": 54,
+    "Midfield": 46
+  },
+  "top100_senal": {
+    "alta": 100
+  }
+}
