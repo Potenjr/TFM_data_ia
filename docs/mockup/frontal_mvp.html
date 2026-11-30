@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Intelligence · mockup del frontal (MVP)</title>
+<style>
+:root{--bg:#EEF1EF;--panel:#fff;--ink:#17212B;--muted:#5B6773;--line:#D5DCD8;--pitch:#1F6B4A;--soft:#E3F0E9;--amber:#8A5A12;--amber-soft:#FBF1DC}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:15px 28px;background:var(--pitch);color:#fff}
+header b{font-size:18px;letter-spacing:-.01em}header span{font-size:12.5px;opacity:.85}
+.app{display:grid;grid-template-columns:250px 1fr 320px;gap:20px;padding:20px 28px;align-items:start}
+aside,.main,.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+h2{font-size:17px;margin:0 0 2px;letter-spacing:-.01em}h3{font-size:14px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:12.5px}
+.f{margin-bottom:18px}.f label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}.f label span{font-weight:500;color:var(--pitch)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.seg div{flex:1;text-align:center;padding:7px 4px;font-size:13px;color:var(--muted)}.seg .on{background:var(--pitch);color:#fff;font-weight:600}
+.rng{height:4px;background:var(--line);border-radius:2px;position:relative;margin:12px 6px 4px}.rng i{position:absolute;left:0;top:0;height:4px;background:var(--pitch);border-radius:2px}.rng u{position:absolute;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid var(--pitch)}
+.scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:12px;margin:0 4px 4px 0}
+.btn{display:block;text-align:center;background:var(--pitch);color:#fff;font-weight:600;padding:10px;border-radius:6px}
+.note{border-left:3px solid #C9892B;background:var(--amber-soft);color:var(--amber);padding:9px 12px;margin:14px 0 8px;font-size:13px}
+.row,.head{display:grid;grid-template-columns:190px 118px 1fr 58px;gap:14px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line)}
+.head{font-size:12px;color:var(--muted);padding-top:4px;padding-bottom:6px;position:relative}.row.sel{background:var(--soft)}
+.name{font-weight:600}.num{font-variant-numeric:tabular-nums}
+.bar{position:relative;height:30px}.bar .t{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.band{position:absolute;top:4px;height:14px;background:#BFDCCD;border-radius:3px}
+.est{position:absolute;top:2px;width:3px;height:18px;background:var(--pitch);margin-left:-1px}
+.cur{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ink);margin-left:-6px}
+.lbl{position:absolute;top:19px;left:0;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.pill{font-size:12px;font-weight:600;text-align:center;padding:3px 0;border-radius:10px;background:var(--pitch);color:#fff}
+.axis{position:absolute;left:0;right:0;top:0;font-size:11px;color:var(--muted)}.axis span{position:absolute}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
+.legend em{display:inline-block;vertical-align:middle;margin-right:5px;font-style:normal}
+.chk{display:flex;gap:9px;margin-bottom:11px;font-size:13px}.chk b{color:var(--pitch)}.chk.w b{color:#C9892B}
+.act{border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;margin-top:8px;font-weight:600;font-size:13px}
+</style></head><body>
+<header><b>Football Intelligence</b><span>Datos Transfermarkt · temporada 2025/26 · 14 ligas · delanteros y centrocampistas</span></header>
+<div class="app">
+<aside><h3>Qué necesitas</h3>
+<div class="f"><label>Posición</label><div class="seg"><div class="on">Delantero</div><div>Centrocampista</div></div></div>
+<div class="f"><label>Presupuesto máximo <span>3 M€</span></label><div class="rng"><i style="width:28%"></i><u style="left:28%"></u></div><div class="scale"><span>0,1</span><span>20 M€</span></div><div class="muted" style="margin-top:6px">Valor de mercado actual del jugador</div></div>
+<div class="f"><label>Minutos mínimos <span>1.500</span></label><div class="rng"><i style="width:42%"></i><u style="left:42%"></u></div><div class="scale"><span>450</span><span>3.500</span></div></div>
+<div class="f"><label>Edad máxima <span>30</span></label><div class="rng"><i style="width:50%"></i><u style="left:50%"></u></div><div class="scale"><span>17</span><span>40</span></div></div>
+<div class="f"><label>Liga</label><span class="chip">Todas (14)</span><span class="chip">Elegir ligas…</span></div>
+<div class="btn">Buscar candidatos</div></aside>
+<div class="main"><h2>5 candidatos para ir a ver</h2>
+<div class="muted">Delantero · hasta 3 M€ · más de 1.500 min · hasta 30 años. Cumplen los filtros 154 jugadores; aquí, los 5 con señal más fuerte.</div>
+<div class="note"><b>Es una lista para decidir a quién ver jugar, no una valoración.</b> El valor estimado puede desviarse alrededor de un 45 %: mira minutos y aportación antes de concluir nada.</div>
+<div class="head"><span>Jugador</span><span>Minutos y aportación</span><span style="height:14px;position:relative;display:block"><span class="axis"><span style="left:0">0</span><span style="left:50%;margin-left:-14px">5 M€</span><span style="right:0">10 M€</span></span></span><span>Señal</span></div>
+<div id="rows"></div>
+<div class="legend"><span><em style="width:11px;height:11px;border-radius:50%;background:var(--ink)"></em>Valor actual</span><span><em style="width:3px;height:14px;background:var(--pitch)"></em>Valor estimado</span><span><em style="width:20px;height:10px;background:#BFDCCD;border-radius:3px"></em>Rango orientativo (±45 %)</span></div>
+<div class="muted" style="margin-top:12px">Si el rango queda lejos del valor actual, la diferencia supera el error típico del modelo. Modelo entrenado con 2021/22–2024/25; valores a 30-jun-2026.</div></div>
+<div class="detail"><h3>Júnior Brumado</h3><div class="muted" style="margin:-6px 0 14px">Delantero centro · Superliga danesa · 27 años</div>
+<div class="chk"><b>✓</b><span><b style="color:var(--ink)">1.992 minutos</b> (unos 22 partidos completos): muestra suficiente.</span></div>
+<div class="chk"><b>✓</b><span><b style="color:var(--ink)">16 goles y 2 asistencias</b>: 0,81 por 90 minutos.</span></div>
+<div class="chk w"><b>!</b><span><b style="color:var(--ink)">El modelo no ve</b> el juego sin balón, el potencial ni las lesiones. Míralo jugar.</span></div>
+<div class="chk w"><b>!</b><span>Se compara con delanteros de su liga: el error del modelo cambia de una liga a otra.</span></div>
+<div class="act" style="background:var(--pitch);color:#fff;border-color:var(--pitch)">Añadir a mi lista de seguimiento</div><div class="act">Ver jugadores parecidos</div><div class="act">Exportar lista (CSV)</div></div>
+</div>
+<script>
+const P=[["Júnior Brumado","Delantero centro","Superliga danesa",27,1992,16,2,.8,6.105],["Joaquinete","Extremo derecho","Liga ucraniana",29,2416,8,7,.5,2.468],["Aurelio Oehlers","Extremo derecho","Eredivisie",22,1874,6,2,.5,2.444],["Makana Baku","Extremo izquierdo","Super League griega",28,2460,6,9,.8,3.577],["Antoine Bernier","Extremo derecho","Pro League belga",29,2524,7,3,1.5,6.491]];
+const f=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1}),m=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+document.getElementById('rows').innerHTML=P.map((p,i)=>{const[n,s,l,a,mi,g,as,v,e]=p;return`<div class="row${i?'':' sel'}"><div><div class="name">${n}</div><div class="muted">${s} · ${l} · ${a} años</div></div><div class="num"><b>${m(mi)}</b> min<div class="muted">${g} goles · ${as} asist.</div></div><div class="bar"><div class="t"></div><div class="band" style="left:${e*5.5}%;width:${e*9}%"></div><div class="est" style="left:${e*10}%"></div><div class="cur" style="left:${v*10}%"></div><div class="lbl">actual ${f(v)} M€ · estimado ${f(e)} M€</div></div><div class="pill">Alta</div></div>`}).join('');
+</script></body></html>

@@ -19,7 +19,10 @@ herramienta de **cribado** (preselección), no como valoración ni recomendació
 ├── docs/entregas/
 │   ├── 01_ideas_producto.md          # Entrega 1: ideas de producto
 │   ├── 02_datos_y_preparacion.md     # Entrega 2: datos, Bronze -> Silver -> Gold
-│   └── 03_machine_learning.md        # Entrega 3: modelo, evaluación y uso en el producto
+│   ├── 03_machine_learning.md        # Entrega 3: modelo, evaluación y uso en el producto
+│   └── 04_diseno_frontal_ux.md       # Entrega 4: diseño del frontal y experiencia de usuario
+├── docs/img/                         # Mockup del frontal (imagen)
+├── docs/mockup/                      # Mockup del frontal (HTML editable)
 ├── data/
 │   ├── bronze/                       # CSV originales completos (NO versionado, ver data/README.md)
 │   ├── samples/                      # Muestra de 100 filas de cada fuente original
@@ -60,8 +63,10 @@ Dataset público **Transfermarkt** (David Cariboo), licencia CC0-1.0:
 | [Entrega 1](docs/entregas/01_ideas_producto.md) | Propuesta inicial de ideas de producto | ✅ |
 | [Entrega 2](docs/entregas/02_datos_y_preparacion.md) | Datos y preparación (v2, revisada tras feedback) | ✅ |
 | [Entrega 3](docs/entregas/03_machine_learning.md) | Machine Learning: baseline, modelo, evaluación y backtest | ✅ |
+| [Entrega 4](docs/entregas/04_diseno_frontal_ux.md) | Diseño del frontal y experiencia de usuario (mockup) | ✅ |
 
 ## Autor
 
 Adrián Potenciano — Máster en Data Science & IA
+
 
