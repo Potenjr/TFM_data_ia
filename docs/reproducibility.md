@@ -20,6 +20,9 @@ editable da acceso al paquete `football_intelligence` y a los entry points.
 
 - **Gold versionado** en `data/gold/gold_player_seasons.csv` (2 MB).
 - **Manifiesto** `data/versions/manifest.json` con versión, SHA-256, filas y bytes.
+- **Checkout estable** `.gitattributes` fija los CSV de datos como binarios byte a
+  byte, de modo que Git no convierte CRLF/LF y el SHA-256 es el mismo en Windows
+  y en Linux.
 - El entrenamiento llama a `verify_dataset()` antes de leer: si el hash no
   coincide, aborta con `DataIntegrityError`.
 - `data/bronze/` se descarga de la fuente pública (ver `data/bronze/README.md`).

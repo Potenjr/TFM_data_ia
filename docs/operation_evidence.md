@@ -179,6 +179,12 @@ Windows, ambas corregidas:
 Logs: [`ci_linux_before_fix.log`](../reports/operation/ci_linux_before_fix.log)
 y [`ci_linux_after_fix.log`](../reports/operation/ci_linux_after_fix.log).
 
+La ejecución real del workflow en GitHub Actions para el commit `490db4a`
+terminó en verde: [run 47090769781](https://github.com/Potenjr/TFM_data_ia/actions/runs/47090769781).
+Los dos jobs completaron todos sus pasos: lint, tests con cobertura, `pip-audit`,
+`detect-secrets`, smoke training, build de la imagen y comprobación de
+`/health`.
+
 ## 8. Alcance y límites
 
 - **Verificado realmente:** build de imagen, contenedor individual, Compose con

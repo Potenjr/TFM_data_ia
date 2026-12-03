@@ -34,7 +34,7 @@ porque el sistema no usa modelos de lenguaje.
 | 15 | Tests unitarios y de integración | `tests/` (41 tests) |
 | 16 | Puerta de cobertura | 78,8 % real, mínimo 60 % en `pyproject.toml` |
 | 17 | Linter | `ruff check .` sin errores |
-| 18 | Integración continua | `.github/workflows/ci.yml` |
+| 18 | Integración continua verde en Linux | `.github/workflows/ci.yml`, [run 47090769781](https://github.com/Potenjr/TFM_data_ia/actions/runs/47090769781) |
 | 19 | Auditoría de vulnerabilidades | `pip-audit`, `reports/pip_audit.log` |
 | 20 | Escaneo de secretos con baseline auditada | `.secrets.baseline` |
 | 21 | Wheel y sdist verificados | `dist/`, `twine check` PASSED |
@@ -127,9 +127,12 @@ evidencia real.
   con Docker Compose y el mismo contenedor.
 - El workflow de release está preparado, pero **PyPI y Docker Hub no se
   publicaron** por falta de credenciales en este entorno.
-- El historial verde de GitHub Actions se confirmará cuando el commit se suba al
-  remoto; todos los comandos equivalentes se ejecutaron en local y están
-  registrados en `reports/`.
+- GitHub Actions está **verificado en verde** sobre Linux para el commit
+  `490db4a` ([run 47090769781](https://github.com/Potenjr/TFM_data_ia/actions/runs/47090769781)):
+  los jobs de calidad (lint, tests, cobertura, `pip-audit`, `detect-secrets`,
+  smoke training) y de Docker (build y `/health`) completaron todos sus pasos.
+  La reproducibilidad se comprobó además dentro de `python:3.12-slim`
+  (`reports/operation/ci_linux_after_fix.log`).
 - Si la rúbrica exige como requisito un artefacto publicado o un clúster real,
   esos ítems concretos quedan pendientes de credenciales/infraestructura y no se
   reclaman como ejecutados.

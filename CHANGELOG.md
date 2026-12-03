@@ -31,4 +31,11 @@ All notable changes to this project are documented here. The format follows
 - The champion model is `v2` (HGB, 16 leaves, 800 iterations), promoted over
   `v1` by a lower MdAPE (0.4498 vs 0.4536).
 
+### Fixed
+
+- `.gitattributes` keeps the data CSVs byte-exact, so the Gold dataset hashes
+  identically on Windows and Linux and the integrity test passes on CI.
+- The recommendation tests import the installed `football_intelligence` package
+  instead of the non-installable `src` directory.
+
 [1.0.0]: https://github.com/Potenjr/TFM_data_ia/releases/tag/v1.0.0
