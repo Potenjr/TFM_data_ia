@@ -1,0 +1,45 @@
+groups:
+  - name: football-intelligence.rules
+    rules:
+      - alert: HighErrorRate
+        expr: fi_error_rate > 0.05
+        for: 10m
+        labels:
+          severity: critical
+          service: football-intelligence-api
+        annotations:
+          summary: "HTTP error rate above 5%"
+          description: "The API error rate is {{ $value | humanizePercentage }} over the last window."
+          runbook: "docs/observability.md#qué-mirar-en-producción"
+
+      - alert: HighLatencyP95
+        expr: fi_latency_p95_ms > 1000
+        for: 10m
+        labels:
+          severity: warning
+          service: football-intelligence-api
+        annotations:
+          summary: "p95 latency above the 1s budget"
+          description: "p95 latency is {{ $value }} ms. Scale replicas or inspect the model load."
+          runbook: "docs/observability.md#qué-mirar-en-producción"
+
+      - alert: NoPredictions
+        expr: increase(fi_predictions_total[30m]) == 0
+        for: 30m
+        labels:
+          severity: warning
+          service: football-intelligence-api
+        annotations:
+          summary: "No predictions in the last 30 minutes"
+          description: "Traffic stopped or the service is unavailable."
+
+      - alert: FeatureDrift
+        expr: fi_feature_drift_psi >= 0.20
+        for: 1h
+        labels:
+          severity: warning
+          service: football-intelligence-batch
+        annotations:
+          summary: "Feature drift above the PSI threshold"
+          description: "Feature {{ $labels.feature }} has PSI {{ $value }}. Open a retraining cycle."
+          runbook: "docs/retraining.md"

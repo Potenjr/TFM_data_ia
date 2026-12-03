@@ -1,0 +1,143 @@
+{
+  "input": {
+    "type": "object",
+    "required": [
+      "position",
+      "sub_position",
+      "competition_id",
+      "age",
+      "matches_played",
+      "minutes_played",
+      "goals",
+      "assists",
+      "yellow_cards",
+      "red_cards"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 120
+      },
+      "position": {
+        "type": "string",
+        "enum": [
+          "Attack",
+          "Midfield"
+        ]
+      },
+      "sub_position": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "competition_id": {
+        "type": "string",
+        "maxLength": 10
+      },
+      "age": {
+        "type": "number",
+        "minimum": 15,
+        "maximum": 45
+      },
+      "matches_played": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 80
+      },
+      "minutes_played": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5000
+      },
+      "goals": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "assists": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "yellow_cards": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 50
+      },
+      "red_cards": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "market_value_in_eur": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "model_version",
+      "model_alias",
+      "predicted_value_eur"
+    ],
+    "properties": {
+      "model_version": {
+        "type": "string"
+      },
+      "model_alias": {
+        "type": "string"
+      },
+      "predicted_value_eur": {
+        "type": "number",
+        "minimum": 0
+      },
+      "undervaluation_score": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "signal_strength": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "alta",
+          "media",
+          "baja",
+          null
+        ]
+      }
+    }
+  },
+  "model_features": [
+    "age",
+    "age_sq",
+    "minutes_played",
+    "matches_played",
+    "goals",
+    "assists",
+    "goals_per_90",
+    "assists_per_90",
+    "yellow_per_90",
+    "red_cards",
+    "position",
+    "sub_position",
+    "league_group"
+  ],
+  "derived_features": [
+    "age_sq",
+    "goals_per_90",
+    "assists_per_90",
+    "yellow_per_90"
+  ]
+}

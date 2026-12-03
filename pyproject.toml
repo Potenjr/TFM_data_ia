@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-intelligence"
+version = "1.0.0"
+description = "ML screening engine for undervalued football players (MLOps-ready TFM project)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "Adrián Potenciano", email = "adrian@example.com" },
+]
+keywords = ["machine-learning", "mlops", "football", "scouting", "scikit-learn"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy==2.5.5",
+  "pandas==3.1.1",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
+  "matplotlib==3.11.2",
+  "joblib==1.6.0",
+  "fastapi==0.165.0",
+  "uvicorn==0.55.0",
+  "pydantic==2.14.4",
+  "streamlit==1.67.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "httpx==0.29.0",
+  "ruff==0.17.6",
+  "pip-audit==2.10.1",
+  "detect-secrets==1.5.0",
+  "build==1.6.1",
+  "twine==7.0.0",
+  "nbformat==5.11.1",
+  "nbclient==0.11.0",
+  "ipykernel==7.4.0",
+]
+
+[project.scripts]
+football-intelligence = "football_intelligence.cli:main"
+fi-train = "football_intelligence.cli:train_main"
+fi-predict = "football_intelligence.cli:predict_main"
+fi-recommend = "football_intelligence.cli:recommend_main"
+fi-serve = "football_intelligence.api:serve"
+fi-data = "football_intelligence.cli:data_main"
+
+[project.urls]
+Homepage = "https://github.com/Potenjr/TFM_data_ia"
+Repository = "https://github.com/Potenjr/TFM_data_ia"
+Issues = "https://github.com/Potenjr/TFM_data_ia/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["football_intelligence*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=football_intelligence --cov-report=term-missing --cov-report=xml --cov-fail-under=60"
+markers = [
+  "integration: tests that exercise the full pipeline",
+  "slow: tests slower than two seconds",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/football_intelligence"]
+omit = ["src/football_intelligence/__main__.py"]
+
+[tool.coverage.report]
+skip_empty = true
+show_missing = true
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+  "raise NotImplementedError",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", "notebooks", "dist", "build"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/*" = ["E402", "E731"]
+"src/*.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["football_intelligence"]

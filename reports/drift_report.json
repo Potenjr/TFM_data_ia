@@ -1,0 +1,38 @@
+{
+  "n_baseline": 8235,
+  "n_current": 2833,
+  "psi_threshold": 0.2,
+  "ks_alpha": 0.05,
+  "drift_detected": true,
+  "alerts": [
+    "age: PSI=0.014, KS p=5.437e-05"
+  ],
+  "features": {
+    "age": {
+      "psi": 0.0145,
+      "ks_statistic": 0.0498,
+      "ks_p_value": 5.4e-05,
+      "drift": true
+    },
+    "minutes_played": {
+      "psi": 0.0054,
+      "ks_statistic": 0.0288,
+      "ks_p_value": 0.058525,
+      "drift": false
+    },
+    "goals": {
+      "psi": 0.0019,
+      "ks_statistic": 0.0148,
+      "ks_p_value": 0.734697,
+      "drift": false
+    },
+    "assists": {
+      "psi": 0.0009,
+      "ks_statistic": 0.0114,
+      "ks_p_value": 0.943177,
+      "drift": false
+    }
+  },
+  "baseline_path": "/app/data/gold/gold_player_seasons.csv",
+  "current_path": "/app/results/ranking_infravalorados_2025_26.csv"
+}

@@ -301,11 +301,11 @@ player_id,name,season,position,sub_position,competition_id,age,minutes_played,go
 597104,Walid Ould-Chikh,2025,Midfield,Attacking Midfield,NL1,26.65,1713,2,5,550000.0,1182000.0,632000.0,0.765,alta,300,163
 429790,Luka Ilic,2025,Midfield,Attacking Midfield,ES1,27.0,802,2,0,1400000.0,3000000.0,1600000.0,0.762,alta,301,164
 477922,Lazar Kojic,2025,Midfield,Central Midfield,GR1,26.55,2092,0,0,450000.0,964000.0,514000.0,0.762,alta,302,165
-802726,Charly Nouck,2025,Attack,Left Winger,DK1,22.28,1264,6,6,1200000.0,2568000.0,1368000.0,0.761,alta,303,138
-158106,Peter Michorl,2025,Midfield,Central Midfield,GR1,31.14,2261,1,5,500000.0,1069000.0,569000.0,0.76,alta,304,166
-1142631,Jerolldino Bergraaf,2025,Attack,Centre-Forward,NL1,19.99,1093,0,1,300000.0,642000.0,342000.0,0.76,alta,305,139
-298575,Kike Barja,2025,Attack,Right Winger,ES1,29.25,691,3,2,1500000.0,3205000.0,1705000.0,0.759,alta,306,140
-505674,Sergio Camello,2025,Attack,Centre-Forward,ES1,25.38,1192,7,3,3000000.0,6411000.0,3411000.0,0.759,alta,307,141
+802726,Charly Nouck,2025,Attack,Left Winger,DK1,22.28,1264,6,6,1200000.0,2568000.0,1368000.0,0.761,media,303,138
+158106,Peter Michorl,2025,Midfield,Central Midfield,GR1,31.14,2261,1,5,500000.0,1069000.0,569000.0,0.76,media,304,166
+1142631,Jerolldino Bergraaf,2025,Attack,Centre-Forward,NL1,19.99,1093,0,1,300000.0,642000.0,342000.0,0.76,media,305,139
+298575,Kike Barja,2025,Attack,Right Winger,ES1,29.25,691,3,2,1500000.0,3205000.0,1705000.0,0.759,media,306,140
+505674,Sergio Camello,2025,Attack,Centre-Forward,ES1,25.38,1192,7,3,3000000.0,6411000.0,3411000.0,0.759,media,307,141
 521407,Walid Cheddira,2025,Attack,Centre-Forward,IT1,28.44,1280,4,1,2000000.0,4269000.0,2269000.0,0.758,media,308,142
 239647,Aiyegun Tosin,2025,Attack,Centre-Forward,FR1,28.01,1068,5,0,1800000.0,3838000.0,2038000.0,0.757,media,309,143
 603384,Arsentiy Doroshenko,2025,Midfield,Central Midfield,UKR1,26.01,1589,1,2,250000.0,533000.0,283000.0,0.757,media,310,167
@@ -739,7 +739,7 @@ player_id,name,season,position,sub_position,competition_id,age,minutes_played,go
 381753,Ilia Gruev,2025,Midfield,Defensive Midfield,GB1,26.15,1519,0,3,12000000.0,17603000.0,5603000.0,0.383,media,738,398
 554398,Vasilios Sourlis,2025,Midfield,Central Midfield,GR1,23.62,965,0,1,400000.0,586000.0,186000.0,0.382,media,739,399
 949480,Jan Faberski,2025,Attack,Right Winger,NL1,20.19,546,0,2,500000.0,733000.0,233000.0,0.382,media,740,341
-355861,Arnaut Danjuma,2025,Attack,Left Winger,ES1,29.41,1814,4,3,3000000.0,4385000.0,1385000.0,0.38,media,741,342
+355861,Arnaut Danjuma,2025,Attack,Left Winger,ES1,29.41,1814,4,3,3000000.0,4385000.0,1385000.0,0.38,baja,741,342
 300308,Leandro Garate,2025,Attack,Centre-Forward,GR1,32.82,1094,3,1,225000.0,329000.0,104000.0,0.379,baja,742,343
 843931,Timipere Johnson Eboh,2025,Midfield,Defensive Midfield,GR1,24.03,1832,0,0,600000.0,876000.0,276000.0,0.379,baja,743,400
 284883,Fran Navarro,2025,Attack,Centre-Forward,PO1,28.4,2242,11,3,4000000.0,5839000.0,1839000.0,0.378,baja,744,344

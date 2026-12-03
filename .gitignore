@@ -10,17 +10,30 @@ env/
 .ipynb_checkpoints/
 
 # Datos pesados: solo se excluye bronze (datos originales completos, sin procesar).
-# data/samples/ y data/gold/ SÍ se versionan (son pequeños y necesarios para la entrega).
-data/bronze/
+# data/samples/, data/gold/ y data/versions/ SÍ se versionan.
+data/bronze/*
+!data/bronze/README.md
 
-# Modelos entrenados (pesados, mejor versionar aparte o con Git LFS)
+# Modelos sueltos en la raíz; el registro SÍ se versiona (model.joblib ~0,4 MB).
 models/*.pkl
 models/*.joblib
 models/*.h5
 
+# Artefactos locales de ejecución (los reports de evidencia sí se versionan)
+logs/*.jsonl
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
 # Variables de entorno / credenciales
 .env
 *.env
+!.secrets.baseline
 
 # Sistema
 .DS_Store

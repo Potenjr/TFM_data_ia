@@ -1,0 +1,26 @@
+﻿{"timestamp": "2026-12-03T10:40:32.226516+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "model_loaded", "event": "model_loaded", "model_version": "v2", "alias": "champion"}
+docker : INFO:     Started server process [1]
+En línea: 16 Carácter: 1
++ docker logs fi-test 2>&1 | Out-String | Out-File -Encoding utf8 repor ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Started server process [1]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:     172.17.0.1:35886 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35886 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-03T10:40:33.870732+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "http_request", "request_id": "150cae2fb1ab46ad", "event": "http_request", "method": "GET", "path": "/model", "status": 200, "latency_ms": 1.206}
+INFO:     172.17.0.1:35886 - "GET /model HTTP/1.1" 200 OK
+{"timestamp": "2026-12-03T10:40:33.875686+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "http_request", "request_id": "0718a406640540de", "event": "http_request", "method": "GET", "path": "/version", "status": 200, "latency_ms": 0.785}
+INFO:     172.17.0.1:35886 - "GET /version HTTP/1.1" 200 OK
+{"timestamp": "2026-12-03T10:40:34.041317+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "prediction", "request_id": "64d33b3e95a243c0", "event": "prediction", "model_version": "v2", "predicted_value_eur": 15327000.0, "undervaluation_score": 2.7296, "signal_strength": "alta", "latency_ms": 114.944}
+{"timestamp": "2026-12-03T10:40:34.042352+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "http_request", "request_id": "64d33b3e95a243c0", "event": "http_request", "method": "POST", "path": "/predict", "status": 200, "latency_ms": 162.512}
+INFO:     172.17.0.1:35886 - "POST /predict HTTP/1.1" 200 OK
+{"timestamp": "2026-12-03T10:40:34.059114+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "batch_prediction", "request_id": "99d840afcc734235", "event": "batch_prediction", "count": 2, "model_version": "v2"}
+{"timestamp": "2026-12-03T10:40:34.060238+00:00", "level": "INFO", "logger": "football_intelligence.api", "message": "http_request", "request_id": "99d840afcc734235", "event": "http_request", "method": "POST", "path": "/predict/batch", "status": 200, "latency_ms": 11.237}
+INFO:     172.17.0.1:35886 - "POST /predict/batch HTTP/1.1" 200 OK
+INFO:     172.17.0.1:35886 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54258 - "GET /health HTTP/1.1" 200 OK
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+

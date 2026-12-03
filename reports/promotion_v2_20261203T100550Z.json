@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-03T10:05:50+00:00",
+  "candidate_version": 2,
+  "champion_version": 1,
+  "metric": "mdape_eur",
+  "min_improvement": 0.0,
+  "candidate_metrics": {
+    "cv_mae_log": 0.5826613546946774,
+    "mae_log": 0.5892764775713347,
+    "rmse_log": 0.761012517565098,
+    "r2_log": 0.7576663829243164,
+    "mdape_eur": 0.4497757677709883,
+    "spearman": 0.8589766924008457,
+    "dentro_de_x1.5": 0.44230069166363306
+  },
+  "champion_metrics": {
+    "cv_mae_log": 0.5775873271965775,
+    "mae_log": 0.5873754071818568,
+    "rmse_log": 0.7589292281537677,
+    "r2_log": 0.7589913546589138,
+    "mdape_eur": 0.45357834498205574,
+    "spearman": 0.859564083814725,
+    "dentro_de_x1.5": 0.4288314524936294
+  },
+  "champion_value": 0.45357834498205574,
+  "improved": true,
+  "decision": "promoted",
+  "reason": "mdape_eur: challenger=0.4498 vs champion=0.4536; threshold=0%"
+}

@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, tests, security and smoke training
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            pyproject.toml
+
+      - name: Install package and dev tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Tests and coverage gate
+        run: pytest -q
+
+      - name: Dependency vulnerability audit
+        run: pip-audit -r requirements.txt
+
+      - name: Secret scan
+        run: detect-secrets scan --baseline .secrets.baseline
+
+      - name: End-to-end smoke training
+        run: python scripts/smoke_train.py
+
+      - name: Upload coverage and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-and-reports
+          path: |
+            coverage.xml
+            reports/*.json
+          if-no-files-found: ignore
+
+  docker:
+    name: Docker image builds and serves /health
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: quality
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t football-intelligence:ci .
+
+      - name: Run container and check health
+        run: |
+          docker run -d --name fi-ci -p 8000:8000 football-intelligence:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs fi-ci
+          exit 1
+
+      - name: Container logs
+        if: always()
+        run: docker logs fi-ci || true

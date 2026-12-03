@@ -1,0 +1,162 @@
+{
+  "run_id": "20261203T100519Z-challenger-163008",
+  "started_at": "2026-12-03T10:05:19+00:00",
+  "finished_at": "2026-12-03T10:05:31+00:00",
+  "status": "completed",
+  "model": "HGB(leaves=16,iter=800)",
+  "data_version": "gold-2025-26-v1",
+  "metrics": {
+    "cv_mae_log": 0.5826613546946774,
+    "mae_log": 0.5892764775713347,
+    "rmse_log": 0.761012517565098,
+    "r2_log": 0.7576663829243164,
+    "mdape_eur": 0.4497757677709883,
+    "spearman": 0.8589766924008457,
+    "dentro_de_x1.5": 0.44230069166363306
+  },
+  "artifact_dir": "experiments/runs/20261203T100519Z-challenger-163008",
+  "signature": {
+    "input": {
+      "type": "object",
+      "required": [
+        "position",
+        "sub_position",
+        "competition_id",
+        "age",
+        "matches_played",
+        "minutes_played",
+        "goals",
+        "assists",
+        "yellow_cards",
+        "red_cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "Attack",
+            "Midfield"
+          ]
+        },
+        "sub_position": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "competition_id": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "age": {
+          "type": "number",
+          "minimum": 15,
+          "maximum": 45
+        },
+        "matches_played": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "minutes_played": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "goals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "assists": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "yellow_cards": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "red_cards": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "market_value_in_eur": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "model_alias",
+        "predicted_value_eur"
+      ],
+      "properties": {
+        "model_version": {
+          "type": "string"
+        },
+        "model_alias": {
+          "type": "string"
+        },
+        "predicted_value_eur": {
+          "type": "number",
+          "minimum": 0
+        },
+        "undervaluation_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "signal_strength": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "alta",
+            "media",
+            "baja",
+            null
+          ]
+        }
+      }
+    },
+    "model_features": [
+      "age",
+      "age_sq",
+      "minutes_played",
+      "matches_played",
+      "goals",
+      "assists",
+      "goals_per_90",
+      "assists_per_90",
+      "yellow_per_90",
+      "red_cards",
+      "position",
+      "sub_position",
+      "league_group"
+    ],
+    "derived_features": [
+      "age_sq",
+      "goals_per_90",
+      "assists_per_90",
+      "yellow_per_90"
+    ]
+  },
+  "results_dir": "results"
+}

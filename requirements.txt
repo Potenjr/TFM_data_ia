@@ -1,0 +1,12 @@
+# Runtime dependencies, pinned for reproducible builds.
+# Install with: pip install -r requirements.txt
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+streamlit==1.67.0

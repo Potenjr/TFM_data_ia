@@ -1,6 +1,9 @@
 {
-  "sklearn": "1.9.0",
+  "sklearn": "1.9.1",
   "seed": 42,
+  "run_id": "20261203T100519Z-challenger-163008",
+  "data_version": "gold-2025-26-v1",
+  "data_verified": true,
   "n_train": 8235,
   "n_test": 2747,
   "n_scoring": 2833,
@@ -21,10 +24,10 @@
     "TR1",
     "UKR1"
   ],
-  "modelo_elegido": "HGB(leaves=16,iter=400)",
-  "best_ridge": "Ridge(alpha=1)",
-  "best_hgb": "HGB(leaves=16,iter=400)",
-  "rmse_log_test_modelo_elegido": 0.7589292281537677,
+  "modelo_elegido": "HGB(leaves=16,iter=800)",
+  "best_ridge": null,
+  "best_hgb": "HGB(leaves=16,iter=800)",
+  "rmse_log_test_modelo_elegido": 0.761012517565098,
   "valor_mediano_poblacion_eur": 3000000.0,
   "valor_mediano_top100_eur": 400000.0,
   "top100_por_posicion": {

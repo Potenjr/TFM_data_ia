@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: football-intelligence-retrain
+  namespace: football-intelligence
+  labels:
+    app.kubernetes.io/name: football-intelligence
+    app.kubernetes.io/component: retrain
+spec:
+  schedule: "0 4 * * 1"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: football-intelligence
+            app.kubernetes.io/component: retrain
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+          containers:
+            - name: retrain
+              image: football-intelligence:1.0.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "scripts/retrain_and_promote.py"]
+              args: ["--metric", "mdape_eur", "--min-improvement", "0.01"]
+              envFrom:
+                - configMapRef:
+                    name: football-intelligence-config
+              resources:
+                requests:
+                  cpu: "1"
+                  memory: 1Gi
+                limits:
+                  cpu: "2"
+                  memory: 2Gi

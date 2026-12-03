@@ -1,0 +1,20 @@
+{
+  "model_family": "auto",
+  "seed": 42,
+  "data_version": "gold-2025-26-v1",
+  "data_verified": true,
+  "gold_path": "C:/Users/Adrian/Desktop/proyecto-final-mvp/data/gold/gold_player_seasons.csv",
+  "train_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "test_season": 2024,
+  "scoring_season": 2025,
+  "min_league_rows": 100,
+  "smoke": false,
+  "n_train": 8235,
+  "n_test": 2747,
+  "sklearn": "1.9.1",
+  "python": "3.12.8"
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project": "football-intelligence",
+  "created_at": "2026-12-03T10:05:45+00:00",
+  "versions": [
+    {
+      "version": 1,
+      "path": "v1",
+      "run_id": "20261203T100421Z-baseline-fd6cc5",
+      "registered_at": "2026-12-03T10:05:45+00:00",
+      "model": "HGB(leaves=16,iter=400)",
+      "data_version": "gold-2025-26-v1",
+      "metrics": {
+        "cv_mae_log": 0.5775873271965775,
+        "mae_log": 0.5873754071818568,
+        "rmse_log": 0.7589292281537677,
+        "r2_log": 0.7589913546589138,
+        "mdape_eur": 0.45357834498205574,
+        "spearman": 0.859564083814725,
+        "dentro_de_x1.5": 0.4288314524936294
+      },
+      "aliases": [
+        "baseline",
+        "champion"
+      ]
+    },
+    {
+      "version": 2,
+      "path": "v2",
+      "run_id": "20261203T100519Z-challenger-163008",
+      "registered_at": "2026-12-03T10:05:46+00:00",
+      "model": "HGB(leaves=16,iter=800)",
+      "data_version": "gold-2025-26-v1",
+      "metrics": {
+        "cv_mae_log": 0.5826613546946774,
+        "mae_log": 0.5892764775713347,
+        "rmse_log": 0.761012517565098,
+        "r2_log": 0.7576663829243164,
+        "mdape_eur": 0.4497757677709883,
+        "spearman": 0.8589766924008457,
+        "dentro_de_x1.5": 0.44230069166363306
+      },
+      "aliases": [
+        "challenger",
+        "champion"
+      ]
+    }
+  ],
+  "aliases": {
+    "baseline": 1,
+    "champion": 2,
+    "challenger": 2
+  },
+  "history": [
+    {
+      "at": "2026-12-03T10:05:45+00:00",
+      "event": "register",
+      "version": 1,
+      "aliases": [
+        "baseline",
+        "champion"
+      ],
+      "run_id": "20261203T100421Z-baseline-fd6cc5"
+    },
+    {
+      "at": "2026-12-03T10:05:46+00:00",
+      "event": "register",
+      "version": 2,
+      "aliases": [
+        "challenger"
+      ],
+      "run_id": "20261203T100519Z-challenger-163008"
+    },
+    {
+      "at": "2026-12-03T10:05:50+00:00",
+      "event": "assign_alias",
+      "alias": "challenger",
+      "version": 2
+    },
+    {
+      "at": "2026-12-03T10:05:50+00:00",
+      "event": "assign_alias",
+      "alias": "champion",
+      "version": 2
+    },
+    {
+      "at": "2026-12-03T10:05:50+00:00",
+      "event": "promote",
+      "from_version": 1,
+      "to_version": 2,
+      "metric": "mdape_eur",
+      "reason": "mdape_eur: challenger=0.4498 vs champion=0.4536; threshold=0%"
+    }
+  ]
+}

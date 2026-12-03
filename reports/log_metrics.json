@@ -1,0 +1,33 @@
+{
+  "n_records": 26,
+  "n_predictions": 6,
+  "n_requests": 9,
+  "errors": 0,
+  "error_rate": 0.0,
+  "latency_p50_ms": 7.525,
+  "latency_p95_ms": 101.436,
+  "latency_max_ms": 105.543,
+  "predicted_value_eur": {
+    "count": 5,
+    "min": 15327000.0,
+    "p50": 15327000.0,
+    "p95": 15327000.0,
+    "max": 15327000.0
+  },
+  "by_event": {
+    "model_loaded": 2,
+    "unknown": 9,
+    "http_request": 9,
+    "prediction": 5,
+    "batch_prediction": 1
+  },
+  "by_status": {
+    "200": 7,
+    "422": 1,
+    "404": 1
+  },
+  "alerts": [],
+  "alerting": false,
+  "alerts_detail": [],
+  "source": "/app/logs/inference.jsonl"
+}

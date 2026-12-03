@@ -206,7 +206,7 @@ Aurelio Oehlers   Right Winger            NL1 22.40            1874      6      
 **Cautelas que el frontal debe mostrar**
 
 1. **Es una señal para revisar, no un veredicto.** Debe acompañarse siempre de las estadísticas del jugador y mostrar el rango de incertidumbre (error típico ≈ ±45 %).
-2. **Sesgo hacia valores bajos:** el top 100 del ranking tiene un valor mediano de 0,4 M€ frente a 2,8 M€ de la población. Por eso el filtro de presupuesto es obligatorio y la comparación se hace dentro de un rango de valor, que es justo lo que valida el backtest.
+2. **Sesgo hacia valores bajos:** el top 100 del ranking tiene un valor mediano de 0,4 M€ frente a 3,0 M€ de la población. Por eso el filtro de presupuesto es obligatorio y la comparación se hace dentro de un rango de valor, que es justo lo que valida el backtest.
 3. **Filtros de edad y minutos:** sin ellos aparecen veteranos de 36–38 años con valor mínimo y jugadores con pocos minutos.
 4. **Alcance:** solo delanteros y centrocampistas de 14 ligas. El modelo solo ve goles, asistencias y tarjetas, por lo que subestima el valor de los perfiles cuya aportación no se refleja en ellas (p. ej. mediocentros defensivos) y esos jugadores casi nunca aparecerán como infravalorados.
 5. **El "valor" es la estimación de Transfermarkt**, no un precio de traspaso.

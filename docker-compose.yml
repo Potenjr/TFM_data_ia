@@ -1,0 +1,64 @@
+services:
+  api:
+    build: .
+    image: football-intelligence:1.0.0
+    container_name: fi-api
+    ports:
+      - "8000:8000"
+    environment:
+      FI_LOG_FILE: /app/logs/inference.jsonl
+      FI_MODEL_ALIAS: champion
+      FI_LATENCY_BUDGET_MS: "1500"
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    image: football-intelligence:1.0.0
+    container_name: fi-dashboard
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "8501:8501"
+    environment:
+      FI_MODEL_ALIAS: champion
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  monitoring:
+    build: .
+    image: football-intelligence:1.0.0
+    container_name: fi-monitoring
+    command: ["streamlit", "run", "app/monitoring_dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    ports:
+      - "8502:8501"
+    environment:
+      FI_MODEL_ALIAS: champion
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./reports:/app/reports:ro
+      - ./experiments:/app/experiments:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped

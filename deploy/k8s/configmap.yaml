@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: football-intelligence-config
+  namespace: football-intelligence
+  labels:
+    app.kubernetes.io/name: football-intelligence
+data:
+  FI_MODEL_ALIAS: champion
+  FI_LOG_FILE: /app/logs/inference.jsonl
+  FI_LATENCY_BUDGET_MS: "1500"
+  FI_ALERT_ERROR_RATE: "0.05"
+  FI_ALERT_LATENCY_P95_MS: "1000"
+  FI_DRIFT_PSI_THRESHOLD: "0.20"
+  FI_DRIFT_KS_ALPHA: "0.05"

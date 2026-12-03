@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: football-intelligence
+  labels:
+    app.kubernetes.io/name: football-intelligence
+    app.kubernetes.io/part-of: football-intelligence
