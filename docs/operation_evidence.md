@@ -152,7 +152,34 @@ Evidencia: [`models/registry/registry.json`](../models/registry/registry.json),
 [`reports/promotion_v2_20261203T100550Z.json`](../reports/promotion_v2_20261203T100550Z.json)
 y [`experiments/index.csv`](../experiments/index.csv).
 
-## 7. Alcance y límites
+## 7. Integración continua en Linux
+
+El workflow `CI` corre en `ubuntu-latest`. Para reproducir ese entorno antes de
+publicar se ejecutó el mismo flujo dentro de `python:3.12-slim`, con el
+repositorio montado:
+
+```text
+$ docker run --rm -v "$PWD:/repo" -w /repo python:3.12-slim \
+    sh -c "pip install -q -e '.[dev]' && pytest -q"
+41 passed, 2 warnings in 12.27s
+Required test coverage of 60% reached. Total coverage: 78.83%
+```
+
+La primera ejecución en Linux descubrió dos diferencias reales respecto a
+Windows, ambas corregidas:
+
+1. `tests/test_recommend.py` importaba `src.recommend`, que no es un paquete
+   instalable en Linux. Ahora importa `football_intelligence.recommend`.
+2. Git normalizaba el CSV Gold a LF en Linux mientras el manifiesto se había
+   calculado sobre CRLF en Windows. `.gitattributes` fija los CSV como binarios
+   byte a byte y el manifiesto usa el SHA-256 del contenido LF
+   (`74a10d8c…36d35`), de modo que la verificación es idéntica en ambos
+   sistemas.
+
+Logs: [`ci_linux_before_fix.log`](../reports/operation/ci_linux_before_fix.log)
+y [`ci_linux_after_fix.log`](../reports/operation/ci_linux_after_fix.log).
+
+## 8. Alcance y límites
 
 - **Verificado realmente:** build de imagen, contenedor individual, Compose con
   tres servicios sanos, endpoints, métricas Prometheus, logs JSONL y job de

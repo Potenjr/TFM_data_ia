@@ -6,9 +6,9 @@
   "files": [
     {
       "path": "data/gold/gold_player_seasons.csv",
-      "sha256": "a9f2bd84a9949ed0b694e61228954e5d51c141e5dcf80d486eeedd2177a10d84",
+      "sha256": "74a10d8cb029ff032df0091c6bf0e675f51b6ddc415fab0af3faab7216936d35",
       "rows": 13946,
-      "bytes": 2015197
+      "bytes": 2001250
     }
   ],
   "verified": true

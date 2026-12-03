@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from src.recommend import RANKING, recommend
+from football_intelligence.recommend import RANKING, recommend
 
 rk = pd.read_csv(RANKING)
 

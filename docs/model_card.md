@@ -41,7 +41,7 @@ observation.
 | Training seasons | 2021/22, 2022/23, 2023/24 — 8,235 rows |
 | Test season (never seen) | 2024/25 — 2,747 rows |
 | Product scoring season | 2025/26 — 2,833 rows |
-| Data version | `gold-2025-26-v1`, SHA-256 `a9f2bd84…10d84` in `data/versions/manifest.json` |
+| Data version | `gold-2025-26-v1`, SHA-256 `74a10d8c…36d35` in `data/versions/manifest.json` |
 | Target | `log(market_value_in_eur)` at 30 June of the season |
 | Features | age, age², minutes, matches, goals, assists, goals/90, assists/90, yellows/90, reds, position, sub-position, league group |
 | Forbidden features | current and next-year market value, valuation dates (leakage guard in `train.py`) |

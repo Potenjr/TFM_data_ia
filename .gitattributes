@@ -1,0 +1,19 @@
+# Normalize text files to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Data files are hashed byte-for-byte by the version manifest, so Git must never
+# rewrite their line endings on checkout (Windows CRLF would change the hash).
+data/gold/*.csv -text
+data/silver/*.csv -text
+data/samples/*.csv -text
+data/versions/*.json -text
+
+# Binary assets.
+*.joblib binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.xlsx binary
+*.zip binary
