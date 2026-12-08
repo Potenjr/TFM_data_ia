@@ -1,31 +1,32 @@
-# Security policy
+# Política de seguridad
 
-## Supported versions
+## Versiones soportadas
 
-| Version | Supported |
+| Versión | Soportada |
 |---|---|
-| 1.x | Yes |
+| 1.x | Sí |
 
-## Reporting a vulnerability
+## Notificar una vulnerabilidad
 
-Please do not open a public issue for security problems. Report them privately to
-the maintainer at `potenjr4@gmail.com` with:
+No abras un issue público para problemas de seguridad. Notifícalos de forma
+privada al mantenedor en `potenjr4@gmail.com` indicando:
 
-- a description of the issue and its impact;
-- steps to reproduce it;
-- the affected version or commit;
-- any suggested fix.
+- una descripción del problema y su impacto;
+- los pasos para reproducirlo;
+- la versión o commit afectado;
+- cualquier corrección propuesta.
 
-You should receive an acknowledgement within 5 working days. Once the issue is
-confirmed, a fix and a coordinated disclosure date will be agreed.
+Recibirás un acuse de recibo en un plazo de 5 días laborables. Una vez confirmado
+el problema, se acordará la corrección y una fecha de divulgación coordinada.
 
-## Security controls in this repository
+## Controles de seguridad del repositorio
 
-- Dependencies are pinned in `requirements.txt`, `requirements-dev.txt` and
+- Las dependencias están fijadas en `requirements.txt`, `requirements-dev.txt` y
   `pyproject.toml`.
-- CI runs `pip-audit` against the runtime requirements on every push.
-- CI runs `detect-secrets` against the committed baseline.
-- The container runs as a non-root user (UID/GID 999) and has a health check.
-- Secrets are read from environment variables and are never committed; `.env`
-  files are ignored by Git.
-- The API exposes inference only and does not execute user-supplied code.
+- CI ejecuta `pip-audit` contra los requisitos de runtime en cada push.
+- CI ejecuta `detect-secrets` contra la baseline versionada.
+- El contenedor se ejecuta como usuario no root (UID/GID 999) y tiene health
+  check.
+- Los secretos se leen de variables de entorno y nunca se versionan; Git ignora
+  los ficheros `.env`.
+- La API solo expone inferencia y no ejecuta código proporcionado por el usuario.

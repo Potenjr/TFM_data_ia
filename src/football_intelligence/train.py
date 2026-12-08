@@ -464,12 +464,12 @@ def main(argv: list[str] | None = None) -> dict:
         "data_version.json": data_info,
         "baseline_stats.json": baseline_statistics(train),
         "model_card_snippet.md": (
-            f"# Model card (auto-generated)\n\n"
-            f"- Run: `{run.run_id}`\n- Model: `{chosen}`\n- Data version: `{data_version}`\n"
-            f"- Test season: {TEST_SEASON}\n- MAE log: {chosen_metrics['MAE_log']:.4f}\n"
+            f"# Model card (generada automáticamente)\n\n"
+            f"- Ejecución: `{run.run_id}`\n- Modelo: `{chosen}`\n- Versión de datos: `{data_version}`\n"
+            f"- Temporada de test: {TEST_SEASON}\n- MAE log: {chosen_metrics['MAE_log']:.4f}\n"
             f"- RMSE log: {chosen_metrics['RMSE_log']:.4f}\n"
             f"- MdAPE: {chosen_metrics['MdAPE_eur']:.1%}\n"
-            f"- Intended use: screening only, not a transfer valuation.\n"
+            f"- Uso previsto: solo cribado, no es una valoración de traspaso.\n"
         ),
     }
     for name, payload in required.items():

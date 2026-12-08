@@ -1,10 +1,10 @@
-# Model card (auto-generated)
+# Model card (generada automáticamente)
 
-- Run: `20261203T100421Z-baseline-fd6cc5`
-- Model: `HGB(leaves=16,iter=400)`
-- Data version: `gold-2025-26-v1`
-- Test season: 2024
+- Ejecución: `20261203T100421Z-baseline-fd6cc5`
+- Modelo: `HGB(leaves=16,iter=400)`
+- Versión de datos: `gold-2025-26-v1`
+- Temporada de test: 2024
 - MAE log: 0.5874
 - RMSE log: 0.7589
 - MdAPE: 45.4%
-- Intended use: screening only, not a transfer valuation.
+- Uso previsto: solo cribado, no es una valoración de traspaso.

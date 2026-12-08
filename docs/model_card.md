@@ -1,119 +1,124 @@
-# Model card — Football Intelligence market-value model
+# Model card — modelo de valor de mercado de Football Intelligence
 
-| Field | Value |
+| Campo | Valor |
 |---|---|
-| Model name | `football-intelligence-market-value` |
-| Registry champion | `v2` — `HGB(leaves=16,iter=800)` |
-| Registry baseline | `v1` — `HGB(leaves=16,iter=400)` |
-| Owner | Adrián Potenciano (TFM) |
-| License | MIT (code); data source CC0-1.0 |
-| Last updated | 2026-12-03 |
-| Task | Supervised regression: `log(market_value_in_eur)` |
-| Inference type | Batch (ranking) + online (FastAPI) |
+| Nombre del modelo | `football-intelligence-market-value` |
+| Campeón del registro | `v2` — `HGB(leaves=16,iter=800)` |
+| Baseline del registro | `v1` — `HGB(leaves=16,iter=400)` |
+| Responsable | Adrián Potenciano (TFM) |
+| Licencia | MIT (código); fuente de datos CC0-1.0 |
+| Última actualización | 2026-12-03 |
+| Tarea | Regresión supervisada: `log(market_value_in_eur)` |
+| Tipo de inferencia | Batch (ranking) + online (FastAPI) |
 
-## Intended use
+## Uso previsto
 
-Football Intelligence is a **screening tool for scouting**. Given a position and
-a budget, it produces a shortlist of players whose estimated market value is
-higher than their current Transfermarkt value. It helps a sporting director or
-scout decide **who to watch**, not how much to pay.
+Football Intelligence es una **herramienta de cribado para scouting**. Dada una
+posición y un presupuesto, genera una lista corta de jugadores cuyo valor de
+mercado estimado es superior a su valor actual en Transfermarkt. Ayuda a un
+director deportivo o a un ojeador a decidir **a quién ver**, no cuánto pagar.
 
-**Users:** sporting directors, scouts and analysts at clubs with limited scouting
-budgets. **Decision supported:** prioritise which players deserve live
-observation.
+**Usuarios:** directores deportivos, ojeadores y analistas de clubes con
+presupuestos de scouting limitados. **Decisión apoyada:** priorizar qué jugadores
+merecen una observación en directo.
 
-## Out-of-scope use
+## Uso fuera de alcance
 
-- Not a transfer valuation, contract offer or salary recommendation.
-- Not a prediction of future performance, injuries or potential.
-- Not valid for goalkeepers or defenders (they are excluded from the data).
-- Not valid for leagues outside the 14 supported domestic leagues.
-- Not a replacement for watching the player or for medical/background checks.
+- No es una valoración de traspaso, una oferta de contrato ni una recomendación
+  salarial.
+- No predice rendimiento futuro, lesiones ni potencial.
+- No es válido para porteros ni defensas (están excluidos de los datos).
+- No es válido para ligas fuera de las 14 ligas domésticas soportadas.
+- No sustituye ver al jugador ni las comprobaciones médicas o de antecedentes.
 
-## Training data
+## Datos de entrenamiento
 
-| Item | Detail |
+| Elemento | Detalle |
 |---|---|
-| Source | [Transfermarkt datasets](https://github.com/dcaribou/transfermarkt-datasets) (David Cariboo), CC0-1.0 |
-| Unit | One player-season (`player_id` + `season`) |
-| Coverage | 2021/22–2025/26, Attack and Midfield, 14 domestic leagues |
-| Rows | 13,946 player-seasons (Gold v1) |
-| Training seasons | 2021/22, 2022/23, 2023/24 — 8,235 rows |
-| Test season (never seen) | 2024/25 — 2,747 rows |
-| Product scoring season | 2025/26 — 2,833 rows |
-| Data version | `gold-2025-26-v1`, SHA-256 `74a10d8c…36d35` in `data/versions/manifest.json` |
-| Target | `log(market_value_in_eur)` at 30 June of the season |
-| Features | age, age², minutes, matches, goals, assists, goals/90, assists/90, yellows/90, reds, position, sub-position, league group |
-| Forbidden features | current and next-year market value, valuation dates (leakage guard in `train.py`) |
+| Fuente | [Transfermarkt datasets](https://github.com/dcaribou/transfermarkt-datasets) (David Cariboo), CC0-1.0 |
+| Unidad | Una temporada de un jugador (`player_id` + `season`) |
+| Cobertura | 2021/22–2025/26, Attack y Midfield, 14 ligas domésticas |
+| Filas | 13.946 jugador-temporada (Gold v1) |
+| Temporadas de entrenamiento | 2021/22, 2022/23, 2023/24 — 8.235 filas |
+| Temporada de test (nunca vista) | 2024/25 — 2.747 filas |
+| Temporada de scoring del producto | 2025/26 — 2.833 filas |
+| Versión de datos | `gold-2025-26-v1`, SHA-256 `74a10d8c…36d35` en `data/versions/manifest.json` |
+| Objetivo | `log(market_value_in_eur)` a 30 de junio de la temporada |
+| Features | edad, edad², minutos, partidos, goles, asistencias, goles/90, asistencias/90, amarillas/90, rojas, posición, subposición, grupo de liga |
+| Features prohibidas | valor de mercado actual y del año siguiente, fechas de valoración (barrera anti-leakage en `train.py`) |
 
-## Model and validation
+## Modelo y validación
 
-Model family: `HistGradientBoostingRegressor` (learning rate 0.05, 16 leaves,
-800 iterations, min 30 samples per leaf, L2 1.0, seed 42). It is wrapped in a
-scikit-learn pipeline with one-hot encoding for categorical features.
+Familia de modelo: `HistGradientBoostingRegressor` (learning rate 0,05, 16 hojas,
+800 iteraciones, mínimo 30 muestras por hoja, L2 1,0, semilla 42). Está envuelto
+en un pipeline de scikit-learn con codificación one-hot para las features
+categóricas.
 
-Hyperparameters were selected with `GroupKFold` by player on the **training
-seasons only**. The test season 2024/25 was never used for selection.
+Los hiperparámetros se seleccionaron con `GroupKFold` por jugador usando **solo
+las temporadas de entrenamiento**. La temporada de test 2024/25 nunca se usó para
+la selección.
 
-### Champion (v2) metrics on the unseen 2024/25 season
+### Métricas del campeón (v2) en la temporada no vista 2024/25
 
-| Metric | Value |
+| Métrica | Valor |
 |---|---:|
-| MAE (log) | 0.589 |
-| RMSE (log) | 0.761 |
-| R² (log) | 0.758 |
-| Median absolute percentage error (MdAPE) | 44.98 % |
-| Predictions within ×1.5 of real value | 44.2 % |
-| Spearman correlation | 0.859 |
-| Baseline MAE (position × league) | 0.927 |
-| Improvement over baseline | 36.4 % lower MAE |
+| MAE (log) | 0,589 |
+| RMSE (log) | 0,761 |
+| R² (log) | 0,758 |
+| Error porcentual absoluto mediano (MdAPE) | 44,98 % |
+| Predicciones dentro de ×1,5 del valor real | 44,2 % |
+| Correlación de Spearman | 0,859 |
+| MAE del baseline (posición × liga) | 0,927 |
+| Mejora sobre el baseline | 36,4 % menos MAE |
 
-### Utility backtest (2024/25 → 2025/26)
+### Backtest de utilidad (2024/25 → 2025/26)
 
-Players flagged in the top 10 % of undervaluation inside each value quartile
-changed their market value by **+0.043 log points** on average versus **−0.094**
-for the rest; difference **+0.137** (95 % CI 0.066–0.214). The signal is real
-but moderate; it is strongest at the extremes, not between adjacent players.
+Los jugadores marcados en el top 10 % de infravaloración dentro de cada cuartil
+de valor cambiaron su valor de mercado en **+0,043 puntos log** de media frente a
+**−0,094** del resto; diferencia **+0,137** (IC 95 % 0,066–0,214). La señal es
+real pero moderada; es más fuerte en los extremos que entre jugadores adyacentes.
 
-## Limitations and risks
+## Limitaciones y riesgos
 
-1. **High absolute error.** The typical error is around 45 %. Use it to shortlist,
-   not to value.
-2. **Shrinkage toward the mean.** Low-value players are overestimated and
-   high-value players underestimated. Always filter by budget and compare inside
-   a value band.
-3. **Narrow feature set.** Only goals, assists, cards, minutes, age, position and
-   league are observed. Defensive work, build-up play, potential, injuries and
-   contract situation are invisible.
-4. **League coverage.** Only leagues with at least 100 training rows are scored;
-   the `OTHER` group is estimated badly and is excluded from the product.
-5. **Market label.** The target is Transfermarkt's collective estimate, not a
-   real transfer fee.
-6. **No individual fairness guarantee.** The model may reproduce market biases
-   by league, age or nationality proxies; it must not be used to rank people
-   outside the scouting context.
+1. **Error absoluto alto.** El error típico ronda el 45 %. Úsalo para hacer una
+   lista corta, no para valorar.
+2. **Contracción hacia la media.** Los jugadores de bajo valor se sobreestiman y
+   los de alto valor se subestiman. Filtra siempre por presupuesto y compara
+   dentro de una banda de valor.
+3. **Conjunto de features estrecho.** Solo se observan goles, asistencias,
+   tarjetas, minutos, edad, posición y liga. El trabajo defensivo, la construcción
+   de juego, el potencial, las lesiones y la situación contractual son invisibles.
+4. **Cobertura de ligas.** Solo se puntúan las ligas con al menos 100 filas de
+   entrenamiento; el grupo `OTHER` se estima mal y se excluye del producto.
+5. **Etiqueta de mercado.** El objetivo es la estimación colectiva de
+   Transfermarkt, no un precio real de traspaso.
+6. **Sin garantía de equidad individual.** El modelo puede reproducir sesgos de
+   mercado por liga, edad o proxies de nacionalidad; no debe usarse para ordenar
+   personas fuera del contexto de scouting.
 
-## Monitoring and maintenance
+## Monitorización y mantenimiento
 
-- Structured inference logs are written as JSON lines (`logs/inference.jsonl`).
-- Request volume, error rate and p50/p95 latency are derived from logs and
-  exposed at `GET /metrics`.
-- Feature drift is measured with PSI and KS against the training baseline
+- Los logs estructurados de inferencia se escriben como líneas JSON
+  (`logs/inference.jsonl`).
+- El volumen de peticiones, la tasa de error y la latencia p50/p95 se derivan de
+  los logs y se exponen en `GET /metrics`.
+- El drift de features se mide con PSI y KS contra el baseline de entrenamiento
   (`scripts/check_drift.py`, `reports/drift_report.json`).
-- Retraining and promotion are defined in `docs/retraining.md` and
-  `docs/model_management.md`. A challenger only becomes champion if it improves
-  the chosen metric (MdAPE for the product).
+- El reentrenamiento y la promoción se definen en `docs/retraining.md` y
+  `docs/model_management.md`. Un challenger solo se convierte en campeón si
+  mejora la métrica elegida (MdAPE para el producto).
 
-## Ethical and legal notes
+## Notas éticas y legales
 
-The dataset is CC0-1.0. The model is a decision-support tool; a human must review
-every shortlist before any sporting or financial decision. Do not use it to
-make automated decisions about individuals or to infer sensitive attributes.
+El dataset es CC0-1.0. El modelo es una herramienta de apoyo a la decisión; una
+persona debe revisar cada lista corta antes de cualquier decisión deportiva o
+financiera. No lo uses para tomar decisiones automatizadas sobre personas ni para
+inferir atributos sensibles.
 
-## Signature
+## Firma
 
-The machine-readable input/output contract is stored with every version at
-`models/registry/<v>/signature.json` and served at `GET /model`. It requires
-typed player-season fields (`position`, `sub_position`, `competition_id`, `age`,
-`matches_played`, `minutes_played`, `goals`, `assists`, `yellow_cards`,
-`red_cards`) and optionally `market_value_in_eur` to compute the signal.
+El contrato legible por máquina de entrada/salida se guarda con cada versión en
+`models/registry/<v>/signature.json` y se sirve en `GET /model`. Requiere campos
+tipados de jugador-temporada (`position`, `sub_position`, `competition_id`,
+`age`, `matches_played`, `minutes_played`, `goals`, `assists`, `yellow_cards`,
+`red_cards`) y, opcionalmente, `market_value_in_eur` para calcular la señal.

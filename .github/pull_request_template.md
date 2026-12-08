@@ -1,27 +1,27 @@
-## What does this PR change?
+## ¿Qué cambia este PR?
 
-<!-- One or two sentences. Link the issue if there is one. -->
+<!-- Una o dos frases. Enlaza el issue si existe. -->
 
-## Type of change
+## Tipo de cambio
 
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Data or model change
-- [ ] Documentation
-- [ ] CI/CD or infrastructure
-- [ ] Refactor (no behaviour change)
+- [ ] Corrección de bug
+- [ ] Nueva funcionalidad
+- [ ] Cambio de datos o modelo
+- [ ] Documentación
+- [ ] CI/CD o infraestructura
+- [ ] Refactor (sin cambio de comportamiento)
 
-## Checklist
+## Lista de comprobación
 
-- [ ] `ruff check .` passes
-- [ ] `pytest -q` passes and coverage stays above 60 %
-- [ ] New or changed behaviour is covered by tests
-- [ ] `scripts/smoke_train.py` runs if training code changed
-- [ ] Data manifest updated if `data/gold` changed
-- [ ] Model card and registry updated if the champion changed
-- [ ] `CHANGELOG.md` updated for user-visible changes
-- [ ] No secrets, credentials or large raw data files are committed
+- [ ] `ruff check .` pasa
+- [ ] `pytest -q` pasa y la cobertura se mantiene por encima del 60 %
+- [ ] El comportamiento nuevo o modificado está cubierto por tests
+- [ ] `scripts/smoke_train.py` se ejecuta si cambió el código de entrenamiento
+- [ ] El manifiesto de datos está actualizado si cambió `data/gold`
+- [ ] La model card y el registro están actualizados si cambió el campeón
+- [ ] `CHANGELOG.md` está actualizado para cambios visibles al usuario
+- [ ] No se suben secretos, credenciales ni ficheros de datos crudos grandes
 
-## Evidence
+## Evidencia
 
-<!-- Commands run, metrics before/after, screenshots or report paths. -->
+<!-- Comandos ejecutados, métricas antes/después, capturas o rutas de informes. -->

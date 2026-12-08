@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "Football Intelligence: MLOps-ready scouting support for football player valuation"
+message: "Si utilizas este trabajo, cítalo como se indica a continuación."
+title: "Football Intelligence: soporte de scouting preparado para MLOps para la valoración de jugadores de fútbol"
 abstract: >-
-  Master's thesis project that estimates a player's market value from
-  performance, age, position and league, and turns the estimate into a shortlist
-  of players to scout. Includes reproducible data pipelines, experiment
-  tracking, a model registry, an inference API, monitoring and deployment assets.
+  Proyecto de Trabajo de Fin de Máster que estima el valor de mercado de un
+  jugador a partir de su rendimiento, edad, posición y liga, y convierte la
+  estimación en una lista corta de jugadores a los que hacer scouting. Incluye
+  pipelines de datos reproducibles, seguimiento de experimentos, un registro de
+  modelos, una API de inferencia, monitorización y activos de despliegue.
 type: software
 authors:
   - family-names: "Poten"
@@ -17,7 +18,7 @@ license: MIT
 repository-code: "https://github.com/Potenjr/TFM_data_ia"
 keywords:
   - mlops
-  - football
+  - fútbol
   - scouting
   - machine-learning
   - fastapi

@@ -1,41 +1,45 @@
-# Changelog
+# Registro de cambios
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Todos los cambios relevantes de este proyecto se documentan aquí. El formato
+sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el proyecto usa
+[versionado semántico](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.0] - 2026-12-03
 
-### Added
+### Añadido
 
-- Installable `football_intelligence` package with console entry points
+- Paquete instalable `football_intelligence` con puntos de entrada de consola
   (`fi-train`, `fi-predict`, `fi-recommend`, `fi-serve`, `fi-data`).
-- Bronze → Silver → Gold pipeline with schema checks, leakage guards and a
-  SHA-256 data manifest (`data/versions/manifest.json`).
-- Experiment tracking under `experiments/` and a local model registry with
-  immutable versions, aliases and promotion gates.
-- FastAPI inference service (`/health`, `/model`, `/predict`, `/predict/batch`,
-  `/metrics`, `/version`) with JSON logs and Prometheus metrics.
-- Streamlit product dashboard and monitoring dashboard.
-- PSI/KS drift detection, log-derived metrics, alert rules and scheduled
-  retraining scripts.
-- Multi-container Docker Compose stack and Kubernetes manifests with probes and
-  CronJobs.
-- GitHub Actions CI (lint, tests, coverage, dependency audit, secret scan, smoke
-  training, container health) and a tag-triggered release workflow.
-- Documentation: architecture, model card, API, model management, deployment,
-  observability, retraining, reproducibility, publishing and operation evidence.
+- Pipeline Bronze → Silver → Gold con comprobaciones de esquema, barreras contra
+  fugas de información y un manifiesto de datos SHA-256
+  (`data/versions/manifest.json`).
+- Seguimiento de experimentos en `experiments/` y un registro local de modelos
+  con versiones inmutables, alias y puertas de promoción.
+- Servicio de inferencia FastAPI (`/health`, `/model`, `/predict`,
+  `/predict/batch`, `/metrics`, `/version`) con logs JSON y métricas Prometheus.
+- Dashboard de producto y dashboard de monitorización en Streamlit.
+- Detección de drift PSI/KS, métricas derivadas de logs, reglas de alerta y
+  scripts de reentrenamiento programado.
+- Stack multicontenedor con Docker Compose y manifiestos de Kubernetes con
+  probes y CronJobs.
+- CI con GitHub Actions (lint, tests, cobertura, auditoría de dependencias,
+  escaneo de secretos, smoke training y salud del contenedor) y un workflow de
+  release disparado por tag.
+- Documentación: arquitectura, model card, API, gestión del modelo, despliegue,
+  observabilidad, reentrenamiento, reproducibilidad, publicación y evidencia de
+  operación.
 
-### Changed
+### Cambiado
 
-- The champion model is `v2` (HGB, 16 leaves, 800 iterations), promoted over
-  `v1` by a lower MdAPE (0.4498 vs 0.4536).
+- El modelo campeón es `v2` (HGB, 16 hojas, 800 iteraciones), promovido sobre
+  `v1` por un MdAPE menor (0,4498 frente a 0,4536).
 
-### Fixed
+### Corregido
 
-- `.gitattributes` keeps the data CSVs byte-exact, so the Gold dataset hashes
-  identically on Windows and Linux and the integrity test passes on CI.
-- The recommendation tests import the installed `football_intelligence` package
-  instead of the non-installable `src` directory.
+- `.gitattributes` mantiene los CSV de datos byte a byte, de modo que el dataset
+  Gold genera el mismo hash en Windows y Linux y el test de integridad pasa en
+  CI.
+- Los tests de recomendación importan el paquete instalado
+  `football_intelligence` en lugar del directorio `src`, que no es instalable.
 
 [1.0.0]: https://github.com/Potenjr/TFM_data_ia/releases/tag/v1.0.0

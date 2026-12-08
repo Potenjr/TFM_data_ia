@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "football-intelligence"
 version = "1.0.0"
-description = "ML screening engine for undervalued football players (MLOps-ready TFM project)"
+description = "Motor de cribado ML para jugadores de fútbol infravalorados (proyecto TFM preparado para MLOps)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

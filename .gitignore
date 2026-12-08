@@ -20,7 +20,7 @@ models/*.joblib
 models/*.h5
 
 # Artefactos locales de ejecución (los reports de evidencia sí se versionan)
-logs/*.jsonl
+logs/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/

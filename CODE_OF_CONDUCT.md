@@ -1,35 +1,39 @@
-# Code of conduct
+# Código de conducta
 
-## Our pledge
+## Nuestro compromiso
 
-We want participation in this project to be a harassment-free experience for
-everyone, regardless of age, body size, disability, ethnicity, gender identity
-and expression, level of experience, nationality, personal appearance, race,
-religion or sexual identity and orientation.
+Queremos que la participación en este proyecto sea una experiencia libre de
+acoso para todas las personas, independientemente de su edad, complexión,
+discapacidad, etnia, identidad y expresión de género, nivel de experiencia,
+nacionalidad, apariencia personal, raza, religión u orientación e identidad
+sexual.
 
-## Expected behaviour
+## Comportamiento esperado
 
-- Be respectful and constructive in reviews and discussions.
-- Assume good intent and critique ideas, not people.
-- Accept responsibility for mistakes and learn from feedback.
-- Respect confidentiality when discussing data or unpublished results.
+- Ser respetuoso y constructivo en revisiones y discusiones.
+- Asumir buena intención y criticar ideas, no personas.
+- Asumir la responsabilidad de los errores y aprender de las críticas.
+- Respetar la confidencialidad al hablar de datos o resultados no publicados.
 
-## Unacceptable behaviour
+## Comportamiento inaceptable
 
-- Harassment, insults, discriminatory comments or unwanted attention.
-- Publishing private information without explicit permission.
-- Deliberately disruptive behaviour in issues, pull requests or discussions.
+- Acoso, insultos, comentarios discriminatorios o atención no deseada.
+- Publicar información privada sin permiso explícito.
+- Comportamiento deliberadamente disruptivo en issues, pull requests o
+  discusiones.
 
-## Scope and enforcement
+## Alcance y aplicación
 
-This policy applies to all project spaces (repository, issues, pull requests,
-discussions) and to public communication made on behalf of the project.
+Esta política se aplica a todos los espacios del proyecto (repositorio, issues,
+pull requests y discusiones) y a la comunicación pública realizada en nombre del
+proyecto.
 
-Report unacceptable behaviour to `potenjr4@gmail.com`. Reports will be reviewed
-and handled confidentially. Maintainers may warn, temporarily block or
-permanently ban contributors who violate this policy.
+Notifica cualquier comportamiento inaceptable a `potenjr4@gmail.com`. Los avisos
+se revisarán y tratarán de forma confidencial. Los mantenedores pueden advertir,
+bloquear temporalmente o expulsar de forma permanente a quienes incumplan esta
+política.
 
-## Attribution
+## Atribución
 
-This code of conduct is adapted from the
-[Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
+Este código de conducta está adaptado del
+[Contributor Covenant](https://www.contributor-covenant.org/), versión 2.1.
