@@ -210,7 +210,7 @@ estado actual: [docs/model_management.md](docs/model_management.md).
 ├── monitoring/                  # reglas Prometheus
 ├── docs/                        # arquitectura, model card, API, operación, etc.
 ├── Dockerfile · docker-compose.yml · pyproject.toml
-└── README.md · LICENSE · CONTRIBUTING.md
+└── README.md · LICENSE · CITATION.cff
 ```
 
 ## Resultados en una línea
@@ -232,7 +232,6 @@ es del 45 %: por eso se usa como cribado, no como valoración. Detalle en
 - [Reproducibilidad](docs/reproducibility.md)
 - [Cumplimiento de la rúbrica MLOps](docs/mlops_rubric.md)
 - [Evidencia de operación](docs/operation_evidence.md)
-- [Flujo de ramas y gates](docs/git_workflow.md)
 - [Publicación PyPI/Docker Hub](docs/publishing.md)
 - Entregas del TFM: [1](docs/entregas/01_ideas_producto.md) ·
   [2](docs/entregas/02_datos_y_preparacion.md) ·
@@ -246,6 +245,6 @@ Transfermarkt (David Cariboo), licencia CC0-1.0:
 [GitHub](https://github.com/dcaribou/transfermarkt-datasets) ·
 [Kaggle](https://www.kaggle.com/datasets/davidcariboo/player-scores).
 
-Código bajo licencia [MIT](LICENSE). Contribuciones: [CONTRIBUTING.md](CONTRIBUTING.md).
+Código bajo licencia [MIT](LICENSE).
 
 Autor: Adrián Potenciano.
